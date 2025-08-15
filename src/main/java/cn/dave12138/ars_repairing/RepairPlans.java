@@ -14,7 +14,7 @@ import java.util.Map;
 public class RepairPlans {
     //    暂时不记录类，用不着
     public static void registerPlanClass(Class<?> planClass) {
-        ArsRepairing.LOGGER.info ("Ars Repairing register:" + planClass.getName());
+        ArsRepairing.LOGGER.info("Ars Repairing register:{}", planClass.getName());
         for (Method method : planClass.getMethods()) {
             if (method.isAnnotationPresent(RepairPlan.class)) {
                 String[] keys = method.getAnnotation(RepairPlan.class).value();
