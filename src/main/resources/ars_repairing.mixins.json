@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "cn.dave12138.ars_repairing.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "ars_repairing.refmap.json",
+  "mixins": [
+  ],
+  "minVersion": "0.8",
+  "client": [
+  ]
+}

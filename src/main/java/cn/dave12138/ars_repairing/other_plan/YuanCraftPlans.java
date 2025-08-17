@@ -1,9 +1,11 @@
 package cn.dave12138.ars_repairing.other_plan;
 
 import cn.dave12138.ars_repairing.reflection.RepairPlan;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 
 //原石工艺
 public class YuanCraftPlans {
@@ -12,9 +14,11 @@ public class YuanCraftPlans {
      */
     @RepairPlan("item.primogemcraft.qwsmcl")
     public static boolean repairSmCl(Player player, ItemStack stack, int repairLevel, int extraDurability) {
+
 //        什么意思，神秘磁力_生效？
-        double old = stack.getOrCreateTag().getDouble("smcl_sx");
-        stack.getOrCreateTag().putDouble("smcl_sx", Math.max(old - (repairLevel + extraDurability), 0));
+        var tagName = "smcl_sx";
+        double old = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDouble(tagName);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putDouble(tagName, Math.max(old - (repairLevel + extraDurability), 0)));
 //        damage就不用改了，它会自动变过去
         return true;
     }
@@ -44,9 +48,10 @@ public class YuanCraftPlans {
             "item.primogemcraft.dayingxiongdejingyan",
             "item.primogemcraft.maoxianjiadejingyan"})
     public static boolean repairKnowledgeBook(ItemStack stack, int repairLevel, int extraDurability) {
-        final String TAG_NAME = "naijiu_xianzhi";
-        double old = stack.getOrCreateTag().getDouble(TAG_NAME);
-        stack.getOrCreateTag().putDouble(TAG_NAME, Math.min(old + repairLevel + extraDurability, stack.getMaxDamage()));
+        final String tagName = "naijiu_xianzhi";
+        double old = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getDouble(tagName);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putDouble(tagName, Math.min(old + repairLevel + extraDurability, stack.getMaxDamage())));
+//        damage就不用改了，它会自动变过去
         return true;
     }
 

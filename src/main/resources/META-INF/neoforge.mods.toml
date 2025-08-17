@@ -6,7 +6,7 @@
 # The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
 modLoader="javafml" #mandatory
 # A version range to match for said mod loader - for regular FML @Mod it will be the forge version
-loaderVersion="[35,)" #mandatory (28 is current forge version)
+loaderVersion="[4,)" #mandatory (28 is current forge version)
 # A URL to refer people to when problems occur with this mod
 issueTrackerURL="http://my.issue.tracker/" #optional
 
@@ -16,8 +16,8 @@ license="GNU Lesser General Public License v3.0"
 # The modid of the mod
 modId="ars_repairing" #mandatory
 # The version number of the mod - there's a few well known ${} variables useable here or just hardcode it
-version="${file.jarVersion}" #mandatory
- # A display name for the mod
+version="1.0.3" #mandatory
+# A display name for the mod
 displayName="Ars_Repairing" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification <here>
 #updateJSONURL="http://myurl.me/" #optional
@@ -26,43 +26,24 @@ displayName="Ars_Repairing" #mandatory
 # A file name (in the root of the mod JAR) containing a logo for display
 #logoFile="examplemod.png" #optional
 # A text field displayed in the mod UI
-#credits="Thanks for this example mod goes to Java" #optional
+#credits="A bunch of Starbuncles" #optional
 # A text field displayed in the mod UI
-authors="Dave_12138" #optional
+authors="Dave_12138"
 # The description text for the mod (multi line!) (#mandatory)
 description='''
 Ars_Nouveau/repairing
 '''
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
-[[dependencies.ars_repairing]] #optional
-    # the modid of the dependency
-    modId="forge" #mandatory
-    # Does this dependency have to exist - if not, ordering below must be specified
-    mandatory=true #mandatory
-    # The version range of the dependency
-    versionRange="[40.0,)" #mandatory
-    # An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory
-    ordering="NONE"
-    # Side this dependency is applied on - BOTH, CLIENT or SERVER
-    side="BOTH"
-# Here's another dependency
+[[mixins]]
+config="ars_repairing.mixins.json"
 [[dependencies.ars_repairing]]
-    modId="patchouli"
-    mandatory=true
-    versionRange="[1.18.1-61,)"
-    ordering="AFTER"
-    side="BOTH"
+modId = "minecraft"
+versionRange = "[1.21,)"
+ordering = "NONE"
+side = "BOTH"
 
 [[dependencies.ars_repairing]]
-    modId="curios"
-    mandatory=true
-    versionRange="[1.18.1-5.0.3.0,)"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.ars_repairing]]
-    modId="ars_nouveau"
-    mandatory=true
-    versionRange="[2.5.0,)"
-    ordering="AFTER"
-    side="BOTH"
+modId = "ars_nouveau"
+versionRange = "[1.21.1-5.4,)"
+ordering = "AFTER"
+side = "BOTH"
