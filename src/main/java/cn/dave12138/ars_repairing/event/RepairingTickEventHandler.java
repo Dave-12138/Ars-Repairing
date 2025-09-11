@@ -27,7 +27,7 @@ import java.util.Optional;
 public class RepairingTickEventHandler {
     public static final TagKey<Item> NO_REPAIR = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ArsRepairing.MOD_ID, "no_repair"));
 
-
+    //tick
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
@@ -77,12 +77,12 @@ public class RepairingTickEventHandler {
         if (stack.isEmpty() || stack.getDamageValue() <= 0 || (stack == player.getMainHandItem() && player.swinging)) {
             return false;
         }
-//        仅限附魔物品时不修无附魔
-        if (Config.isEnchantedOnly() && !stack.isEnchanted()) {
-            return false;
-        }
 //        有ars_repairing:no_repair标签不修
         if (stack.is(NO_REPAIR)) {
+            return false;
+        }
+//        仅限附魔物品时不修无附魔
+        if (Config.isEnchantedOnly() && !stack.isEnchanted()) {
             return false;
         }
 //        配置是缓存着的，怎么会有额外性能开销呢
